@@ -2,30 +2,32 @@
 
 import * as React from "react";
 
-import type { Terminal as ITerminal } from "xterm";
-import { Terminal } from "xterm";
-import { FitAddon } from "xterm-addon-fit";
-import { SearchAddon } from "xterm-addon-search";
-import { WebglAddon } from "xterm-addon-webgl";
+import type { Terminal as ITerminal } from "@xterm/xterm";
+import { Terminal } from "@xterm/xterm";
+import { FitAddon } from "@xterm/addon-fit";
+import { SearchAddon } from "@xterm/addon-search";
+import { WebglAddon } from "@xterm/addon-webgl";
 
-import "xterm/css/xterm.css";
+import "@xterm/xterm/css/xterm.css";
 
 import { cleanupCode } from "./../app/encodeUtil";
 import Toolbar from "./Toolbar";
 
 const Console = ({ output }: { output?: string }) => {
-  const nodeRef = React.useRef<HTMLDivElement>();
-  const terminalRef = React.useRef<ITerminal>();
-  const searchAddonRef = React.useRef<SearchAddon>();
+  const nodeRef = React.useRef<HTMLDivElement | null>(null);
+  const terminalRef = React.useRef<ITerminal | null>(null);
+  const searchAddonRef = React.useRef<SearchAddon | null>(null);
 
   const setupConsole = React.useCallback(
-    (node: HTMLDivElement) => {
+    (node: HTMLDivElement | null) => {
       if (!node) {
         if (nodeRef.current) {
           // We need to cleanup
-          terminalRef.current?.clear();
+          terminalRef.current?.dispose();
 
-          terminalRef.current = undefined;
+          terminalRef.current = null;
+          searchAddonRef.current = null;
+          nodeRef.current = null;
         }
 
         return;
@@ -51,7 +53,16 @@ const Console = ({ output }: { output?: string }) => {
 
       if (nodeRef.current) {
         terminal.open(nodeRef.current);
-        terminal.loadAddon(new WebglAddon());
+        // Keep the DOM renderer on touch devices and when WebGL is unavailable.
+        if (window.matchMedia("(pointer: fine)").matches) {
+          const webglAddon = new WebglAddon();
+          webglAddon.onContextLoss(() => webglAddon.dispose());
+          try {
+            terminal.loadAddon(webglAddon);
+          } catch {
+            webglAddon.dispose();
+          }
+        }
       }
 
       fitAddon.fit();
@@ -70,7 +81,7 @@ const Console = ({ output }: { output?: string }) => {
   return (
     <div className="h-full relative">
       <div className="h-full overflow-auto" ref={setupConsole} />
-      <div className="absolute right-0 top-0 z-10 rounded-md bg-white/10 backdrop-blur-md p-2 m-3">
+      <div className="absolute right-0 bottom-0 sm:bottom-auto sm:top-0 z-10 max-w-[calc(100%-1.5rem)] rounded-md bg-white/10 backdrop-blur-md p-2 m-3">
         <Toolbar
           onSearch={(searchTerm) => {
             searchAddonRef.current?.findNext(searchTerm);

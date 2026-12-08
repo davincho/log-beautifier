@@ -2,9 +2,8 @@
 
 import * as React from "react";
 
-import { ArrowUpIcon, ArrowDownIcon } from "@chakra-ui/icons";
+import { ArrowUpIcon, ArrowDownIcon } from "lucide-react";
 
-import "xterm/css/xterm.css";
 import {
   Tooltip,
   TooltipTrigger,
@@ -55,33 +54,45 @@ const Toolbar = ({
         onSearch(searchTerm);
       }}
     >
-      <div className="flex flex-row gap-2">
+      <div className="flex flex-row flex-wrap gap-2">
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button type="button" onClick={onScrollToTop}>
-              <ArrowUpIcon />
+            <Button
+              type="button"
+              aria-label="Scroll to top"
+              onClick={onScrollToTop}
+            >
+              <ArrowUpIcon className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>Scroll to top</TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button type="button" onClick={onScrollToBottom}>
-              <ArrowDownIcon />
+            <Button
+              type="button"
+              aria-label="Scroll to bottom"
+              onClick={onScrollToBottom}
+            >
+              <ArrowDownIcon className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>Scroll to bottom</TooltipContent>
         </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button type="button" onClick={onScrollToBug}>
+            <Button
+              type="button"
+              aria-label="Scroll to next error"
+              onClick={onScrollToBug}
+            >
               🐛
             </Button>
           </TooltipTrigger>
           <TooltipContent>Scroll to next error</TooltipContent>
         </Tooltip>
         <input
-          className="text-white placeholder:text-gray-500 bg-transparent border p-2 rounded"
+          className="min-w-0 flex-1 text-white placeholder:text-gray-500 bg-transparent border p-2 rounded"
           color="white"
           name="searchTerm"
           placeholder="Search logs"

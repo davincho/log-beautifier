@@ -10,8 +10,8 @@ const Container = ({
   action: React.ReactNode;
 }) => {
   return (
-    <div className="grid grid-rows-[1fr_minmax(10%,_50px)_40px] gap-1 h-screen w-screen p-1">
-      <div>{children}</div>
+    <div className="grid grid-cols-1 grid-rows-[1fr_minmax(10%,_50px)_40px] gap-1 h-screen w-screen p-1">
+      <div className="min-h-0 min-w-0">{children}</div>
       <div>{action}</div>
 
       <div className="text-center m-1">

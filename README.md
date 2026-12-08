@@ -14,3 +14,20 @@ Try it out now: https://log-beautifier.vercel.app/
 
 1. Install dependencies `pnpm install`
 2. Run `pnpm dev` to start the local development server
+
+Use Node.js 22.13 or newer and pnpm 10.30.3. TypeScript stays on 6.0 until
+Next.js's ESLint configuration supports TypeScript 7.
+
+## Verification
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm exec vitest run
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+Browser tests run against the production build on desktop and mobile Chromium,
+covering ANSI rendering, search, error navigation, and shared log URLs.
