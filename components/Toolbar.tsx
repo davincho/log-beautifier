@@ -20,7 +20,7 @@ const Button = React.forwardRef<
     <button
       {...props}
       ref={ref}
-      className="rounded bg-white min-h-[40px] min-w-[40px] p-2 text-md text-indigo-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-indigo-200"
+      className="inline-flex h-[42px] min-w-10 shrink-0 items-center justify-center rounded-[4px] bg-white p-2 text-base leading-6 text-[#312e81] shadow-[inset_0_0_0_1px_#d1d5db,0_1px_2px_0_rgb(0_0_0/0.05)] hover:bg-[#c7d2fe]"
     >
       {children}
     </button>
@@ -54,7 +54,7 @@ const Toolbar = ({
         onSearch(searchTerm);
       }}
     >
-      <div className="flex flex-row flex-wrap gap-2">
+      <div className="flex flex-row flex-wrap items-center gap-2">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -86,13 +86,13 @@ const Toolbar = ({
               aria-label="Scroll to next error"
               onClick={onScrollToBug}
             >
-              🐛
+              <span aria-hidden="true">🐛</span>
             </Button>
           </TooltipTrigger>
           <TooltipContent>Scroll to next error</TooltipContent>
         </Tooltip>
         <input
-          className="min-w-0 flex-1 text-white placeholder:text-gray-500 bg-transparent border p-2 rounded"
+          className="h-[42px] min-w-0 flex-1 rounded-[4px] border border-[#e2e8f0] bg-transparent p-2 text-base leading-6 text-white placeholder:text-[#6b7280]"
           color="white"
           name="searchTerm"
           placeholder="Search logs"
